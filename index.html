@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Laboratorio Profesional de APIs</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Proyecto educativo</p>
+        <h1>Laboratorio Profesional de APIs</h1>
+        <p class="subtitle">
+          Analiza, disena, programa, prueba, documenta y publica APIs de usuarios,
+          tareas, productos, ventas, autenticacion, pagos, clima e inteligencia artificial.
+        </p>
+      </div>
+      <div class="status-panel" aria-label="Estado del sistema">
+        <span class="status-dot"></span>
+        <strong>Backend local activo</strong>
+        <small><a href="/api-docs" target="_blank" rel="noreferrer">Abrir Swagger / API Docs</a></small>
+      </div>
+    </header>
+
+    <main class="app-shell">
+      <aside class="sidebar" aria-label="Navegacion de modulos">
+        <button class="nav-item active" data-target="users">Usuarios</button>
+        <button class="nav-item" data-target="tasks">Tareas</button>
+        <button class="nav-item" data-target="commerce">Productos y ventas</button>
+        <button class="nav-item" data-target="auth">Autenticacion</button>
+        <button class="nav-item" data-target="payments">Pagos</button>
+        <button class="nav-item" data-target="weather">Clima</button>
+        <button class="nav-item" data-target="ai">Inteligencia artificial</button>
+      </aside>
+
+      <section class="workspace">
+        <section id="users" class="module active">
+          <div class="section-heading">
+            <p class="eyebrow">API de usuarios</p>
+            <h2>Endpoints, datos, conexion BD y validaciones</h2>
+          </div>
+          <div class="module-grid">
+            <form class="form-card" id="user-form">
+              <h3>Crear usuario</h3>
+              <label>Nombre<input name="name" placeholder="Luis Mendoza" required /></label>
+              <label>Email<input name="email" type="email" placeholder="luis@email.com" required /></label>
+              <label>Rol
+                <select name="role">
+                  <option value="cliente">cliente</option>
+                  <option value="vendedor">vendedor</option>
+                  <option value="admin">admin</option>
+                </select>
+              </label>
+              <button type="submit">POST /users</button>
+            </form>
+            <div class="data-panel">
+              <div class="panel-title">
+                <h3>Usuarios registrados</h3>
+                <button class="ghost" id="list-users">GET /users</button>
+              </div>
+              <div id="users-list" class="list"></div>
+            </div>
+          </div>
+        </section>
+
+        <section id="tasks" class="module">
+          <div class="section-heading">
+            <p class="eyebrow">API de tareas</p>
+            <h2>CRUD completo</h2>
+          </div>
+          <div class="module-grid">
+            <form class="form-card" id="task-form">
+              <h3>Crear tarea</h3>
+              <label>Titulo<input name="title" placeholder="Documentar endpoints" required /></label>
+              <label>Prioridad
+                <select name="priority">
+                  <option value="alta">alta</option>
+                  <option value="media">media</option>
+                  <option value="baja">baja</option>
+                </select>
+              </label>
+              <button type="submit">POST /tasks</button>
+            </form>
+            <div class="data-panel">
+              <div class="panel-title">
+                <h3>Tareas</h3>
+                <button class="ghost" id="list-tasks">GET /tasks</button>
+              </div>
+              <div id="tasks-list" class="list"></div>
+            </div>
+          </div>
+        </section>
+
+        <section id="commerce" class="module">
+          <div class="section-heading">
+            <p class="eyebrow">API de productos y ventas</p>
+            <h2>Productos, categorias, inventarios y pedidos</h2>
+          </div>
+          <div class="module-grid">
+            <form class="form-card" id="product-form">
+              <h3>Crear producto</h3>
+              <label>Nombre<input name="name" placeholder="Teclado mecanico" required /></label>
+              <label>Categoria
+                <select name="category">
+                  <option value="Tecnologia">Tecnologia</option>
+                  <option value="Hogar">Hogar</option>
+                  <option value="Ropa">Ropa</option>
+                </select>
+              </label>
+              <label>Precio<input name="price" type="number" min="1" step="0.01" placeholder="799" required /></label>
+              <label>Stock<input name="stock" type="number" min="1" step="1" placeholder="12" required /></label>
+              <button type="submit">POST /products</button>
+            </form>
+
+            <form class="form-card" id="order-form">
+              <h3>Crear pedido</h3>
+              <label>Producto<select name="productId" id="order-product"></select></label>
+              <label>Cantidad<input name="quantity" type="number" min="1" step="1" value="1" required /></label>
+              <button type="submit">POST /orders</button>
+            </form>
+          </div>
+          <div class="data-panel wide">
+            <div class="panel-title">
+              <h3>Catalogo e inventario</h3>
+              <button class="ghost" id="list-products">GET /products</button>
+            </div>
+            <div id="products-list" class="list product-list"></div>
+          </div>
+        </section>
+
+        <section id="auth" class="module">
+          <div class="section-heading">
+            <p class="eyebrow">API de autenticacion</p>
+            <h2>Registro, login, tokens y permisos</h2>
+          </div>
+          <div class="module-grid">
+            <form class="form-card" id="register-form">
+              <h3>Registrar usuario</h3>
+              <label>Nombre<input name="name" placeholder="Ana Torres" required /></label>
+              <label>Email<input name="email" type="email" placeholder="ana@email.com" required /></label>
+              <label>Contrasena<input name="password" type="password" placeholder="Minimo 6 caracteres" required /></label>
+              <label>Rol
+                <select name="role">
+                  <option value="cliente">cliente</option>
+                  <option value="admin">admin</option>
+                </select>
+              </label>
+              <button type="submit">POST /auth/register</button>
+            </form>
+
+            <form class="form-card" id="login-form">
+              <h3>Iniciar sesion</h3>
+              <label>Email<input name="email" type="email" placeholder="admin@api.dev" required /></label>
+              <label>Contrasena<input name="password" type="password" placeholder="123456" required /></label>
+              <button type="submit">POST /auth/login</button>
+              <button type="button" class="ghost" id="me-button">GET /auth/me</button>
+              <button type="button" class="ghost danger" id="logout-button">Cerrar sesion</button>
+            </form>
+          </div>
+        </section>
+
+        <section id="payments" class="module">
+          <div class="section-heading">
+            <p class="eyebrow">API de pagos</p>
+            <h2>Intenciones de pago, estados y webhooks</h2>
+          </div>
+          <div class="module-grid">
+            <form class="form-card" id="payment-form">
+              <h3>Crear pago</h3>
+              <label>Pedido<select name="orderId" id="payment-order"></select></label>
+              <label>Proveedor
+                <select name="provider">
+                  <option value="Stripe">Stripe</option>
+                  <option value="Mercado Pago">Mercado Pago</option>
+                  <option value="PayPal">PayPal</option>
+                </select>
+              </label>
+              <button type="submit">POST /payments</button>
+            </form>
+
+            <div class="info-block">
+              <h3>Stripe</h3>
+              <p>
+                El backend crea una Checkout Session de Stripe y abre la pagina de pago.
+                Usa tarjetas de prueba porque la clave configurada es <code>sk_test</code>.
+              </p>
+              <button class="ghost" id="payment-webhook">POST /payments/webhook</button>
+            </div>
+          </div>
+          <div id="payments-list" class="list"></div>
+        </section>
+
+        <section id="weather" class="module">
+          <div class="section-heading">
+            <p class="eyebrow">API de clima</p>
+            <h2>Consumo de API externa</h2>
+          </div>
+          <div class="module-grid">
+            <form class="form-card" id="weather-form">
+              <h3>Consultar clima</h3>
+              <label>Ciudad<input name="city" placeholder="Ciudad de Mexico" required /></label>
+              <button type="submit">GET /weather/current?city=...</button>
+            </form>
+            <article class="weather-card" id="weather-result">
+              <h3>Resultado</h3>
+              <p>Consulta una ciudad para traer clima real con Open-Meteo desde el servidor local.</p>
+            </article>
+          </div>
+        </section>
+
+        <section id="ai" class="module">
+          <div class="section-heading">
+            <p class="eyebrow">API de inteligencia artificial</p>
+            <h2>Chat con Gemini</h2>
+          </div>
+          <div class="module-grid chat-layout">
+            <div class="chat-card">
+              <div class="chat-header">
+                <div>
+                  <h3>Gemini API Chat</h3>
+                  <p>Conectado al backend local por <code>POST /api/ai/chat</code>.</p>
+                </div>
+                <span class="badge success" id="ai-mode">Gemini demo</span>
+              </div>
+              <div class="chat-window" id="gemini-chat" aria-live="polite">
+                <div class="chat-message assistant">
+                  <strong>Gemini</strong>
+                  <p>Hola. Preguntame sobre APIs, Swagger, autenticacion, pagos, clima o CRUD.</p>
+                </div>
+              </div>
+              <form class="chat-form" id="ai-form">
+                <textarea name="prompt" rows="3" placeholder="Escribe tu mensaje para Gemini..." required></textarea>
+                <button type="submit">Enviar</button>
+              </form>
+            </div>
+            <article class="info-block">
+              <h3>Funcionamiento</h3>
+              <ul>
+                <li>El frontend manda el prompt al backend Node.js.</li>
+                <li>Si el servidor tiene <code>GEMINI_API_KEY</code>, usa Gemini real.</li>
+                <li>Si no hay clave, responde con modo Gemini demo para que funcione sin configurar nada.</li>
+                <li>La consola JSON muestra la respuesta completa del endpoint.</li>
+              </ul>
+            </article>
+          </div>
+        </section>
+      </section>
+
+      <aside class="console" aria-label="Consola de respuesta API">
+        <div class="console-header">
+          <div>
+            <p class="eyebrow">Respuesta API</p>
+            <h2>Consola JSON</h2>
+          </div>
+          <span id="http-status" class="http-status ok">200</span>
+        </div>
+        <pre id="api-output"><code>{
+  "success": true,
+  "message": "Selecciona un modulo y ejecuta un endpoint."
+}</code></pre>
+      </aside>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>

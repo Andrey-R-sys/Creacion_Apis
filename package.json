@@ -1,0 +1,11 @@
+{
+  "name": "laboratorio-profesional-apis",
+  "version": "1.0.0",
+  "description": "Frontend, backend y Swagger para practicar APIs de usuarios, tareas, ventas, autenticacion, pagos, clima e IA.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "license": "MIT"
+}
